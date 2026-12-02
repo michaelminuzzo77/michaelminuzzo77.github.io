@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Minuzzo</title>
+
+  <!-- Fonts (needs internet). Falls back to system fonts if offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #f2f1ee;
+      --muted: #8c8b88;
+      --line: #262626;
+      --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      display: flex;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main { width: 100%; max-width: 38rem; }
+
+    /* ---------- Header ---------- */
+    h1 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(3.25rem, 11vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      margin-top: 1.25rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Buttons ---------- */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 2.5rem 0 2.5rem;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid #3a3a3a;
+      border-radius: 999px;
+      padding: 0.6rem 1.35rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { border-color: var(--text); }
+
+    .btn[aria-selected="true"] {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Panels ---------- */
+    section[hidden] { display: none; }
+
+    section { border-top: 1px solid var(--line); padding-top: 2rem; }
+
+    section p { max-width: 34rem; }
+
+    .facts { list-style: none; margin-top: 1.5rem; }
+
+    .facts li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .facts span:first-child { color: var(--muted); }
+
+    .project + .project { margin-top: 1.75rem; }
+
+    .project h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+
+    .project p { color: var(--muted); margin-top: 0.25rem; }
+
+    .contact a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: #555;
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.2s;
+    }
+
+    .contact a:hover { text-decoration-color: var(--text); }
+
+    .contact li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); list-style: none; }
+    .contact span { color: var(--muted); display: inline-block; min-width: 6rem; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Michael<br>Minuzzo</h1>
+      <p class="tagline">J1 student at ASRJC. Mathematics, finance and football.</p>
+    </header>
+
+    <nav role="tablist" aria-label="Sections">
+      <button class="btn" role="tab" id="tab-about" aria-controls="about" aria-selected="true" data-target="about">About</button>
+      <button class="btn" role="tab" id="tab-projects" aria-controls="projects" aria-selected="false" data-target="projects">Projects</button>
+      <button class="btn" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" data-target="contact">Contact me</button>
+    </nav>
+
+    <section id="about" role="tabpanel" aria-labelledby="tab-about">
+      <p>I’m a J1 student studying at ASRJC with a strong passion for mathematics and finance.</p>
+      <ul class="facts">
+        <li><span>Age</span><span>17</span></li>
+        <li><span>School</span><span>ASRJC</span></li>
+        <li><span>Role</span><span>Football captain</span></li>
+      </ul>
+    </section>
+
+    <section id="projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+      <!-- Replace these with your real projects -->
+      <div class="project">
+        <h2>Project one</h2>
+        <p>A short line about what you built or studied, and what you learned.</p>
+      </div>
+      <div class="project">
+        <h2>Project two</h2>
+        <p>Another short line. Maths competitions, a finance club, a stock-pitch idea.</p>
+      </div>
+    </section>
+
+    <section id="contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+      <!-- Replace with your real details -->
+      <ul class="contact">
+        <li><span>Email</span><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><span>Instagram</span><a href="#">@yourhandle</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll(".btn");
+    const panels = document.querySelectorAll("section");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.setAttribute("aria-selected", t === tab));
+        panels.forEach(p => p.hidden = p.id !== tab.dataset.target);
+      });
+    });
+  </script>
+</body>
+</html>
